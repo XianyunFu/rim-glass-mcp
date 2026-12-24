@@ -1,0 +1,30 @@
+import { presetMenu } from "../glass/presets.js";
+
+const TRIGGERS =
+  "液态玻璃、折射玻璃、liquid glass、glassmorphism、毛玻璃、苹果玻璃效果、Apple glass、iOS 玻璃、visionOS、玻璃卡片、玻璃按钮、玻璃导航、边缘折射、轻微色散、rim glass、frosted glass、backdrop blur、把这个做成玻璃、玻璃拟态、磨砂但要有折射、给网页加玻璃";
+
+const MENU = presetMenu();
+
+export const GLASS_CSS_DESCRIPTION = [
+  "Generate paste-ready CSS, an SVG feDisplacementMap filter, and a tiny runtime for liquid glass with real edge refraction and restrained RGB dispersion. Defaults look finished: clear rim bend, transparent center, light blur, quiet fringe.",
+  `Use when the user says: ${TRIGGERS}, add liquid glass, glassmorphism card, Apple-style glass, refractive glass panel, frosted glass with refraction.`,
+  `Preset menu: ${MENU}`,
+  "If the request is contradictory, such as 很糊但要通透, blurry but crystal clear, 极简透明 yet heavy frost, or two presets at once, ask one clarifying question before calling. Pass that sentence as intent.",
+  "All optics parameters are optional. Call glass_preset first when the user names a mood. Returns code as text and does not edit project files.",
+].join(" ");
+
+export const GLASS_COMPONENT_DESCRIPTION = [
+  "Generate a React component and a Vue single-file component for the same liquid-glass lens. Every optic is a prop: radius, refraction, bevel, blur, dispersion, highlight, tint, saturate, tintColor.",
+  `Use when the user says: ${TRIGGERS}, React 玻璃组件, Vue 玻璃组件, glass component, liquid glass React, 给我一个玻璃组件, wrap this card in glass.`,
+  `Preset menu: ${MENU}`,
+  "If the request is contradictory, ask one clarifying question before calling and pass the user's sentence as intent.",
+  "Call glass_css when the user wants plain HTML/CSS. Call this when the project is React or Vue. Parameters are optional and fall back to the same good defaults.",
+].join(" ");
+
+export const GLASS_PRESET_DESCRIPTION = [
+  "List the liquid-glass preset library, or return one preset with parameters and a scene note. At least six looks: 樱花 sakura, 深海 deep-sea, 奶油 cream, 薄荷 mint, 晚霞 sunset, 极简透明 clear.",
+  `Use when the user says: ${TRIGGERS}, 有哪些玻璃风格, 给我一套预设, sakura glass, deep sea glass, cream glass, mint glass, sunset glass, minimal clear glass, 推荐一个玻璃效果.`,
+  `Preset menu: ${MENU}`,
+  "If the user names two moods, or asks for a look that fights itself, ask one clarifying question before picking. After a preset is chosen, pass its id to glass_css or glass_component.",
+  "Omit name to return the full menu. Unknown names return the menu instead of guessing.",
+].join(" ");

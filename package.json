@@ -1,0 +1,61 @@
+{
+  "name": "xy-rim-glass",
+  "version": "0.1.0",
+  "description": "Liquid glass for AI agents — rounded-rect refraction, SVG displacement, and paste-ready CSS via MCP.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XianyunFu/rim-glass-mcp.git"
+  },
+  "homepage": "https://github.com/XianyunFu/rim-glass-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/XianyunFu/rim-glass-mcp/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "xy-rim-glass": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "preview.html",
+    "README.md",
+    "README-zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node dist/index.js preview --write-only",
+    "dev": "tsx src/index.ts",
+    "preview": "npm run build && node dist/index.js preview",
+    "test": "npm run build && tsx --test tests/*.test.ts",
+    "inspect": "npm run build && mcp-inspector --cli node dist/index.js --method tools/list",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "liquid-glass",
+    "glassmorphism",
+    "refraction",
+    "rim-glass",
+    "css",
+    "svg",
+    "react",
+    "vue"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.20.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
