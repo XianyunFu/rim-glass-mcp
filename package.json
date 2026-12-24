@@ -50,8 +50,11 @@
     "vue"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3",
-    "zod": "^4.6.7"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "3.25.76"
+  },
+  "overrides": {
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@modelcontextprotocol/inspector": "^2.20.0",
