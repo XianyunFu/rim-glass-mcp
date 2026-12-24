@@ -15,7 +15,7 @@
 
 **简体中文** · [English](README.md)
 
-![默认液态玻璃预览](assets/preview-default.png)
+![湖面照片上的液态玻璃导航和卡片](assets/hero.jpg)
 
 </div>
 
@@ -23,7 +23,31 @@
 
 ---
 
-## 为什么是 Rim Glass MCP？
+## 🚀 快速开始（30 秒）
+
+不用 clone，也不用 build。贴上 npx 配置，然后在**本地**对话里直接说。
+
+```json
+{
+  "mcpServers": {
+    "rim-glass": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "xy-rim-glass"]
+    }
+  }
+}
+```
+
+1. 把上面的配置贴进 Cursor 或 Grok Build。Claude Code 则运行 `claude mcp add --transport stdio rim-glass -- npx -y xy-rim-glass`。
+2. 打开本地对话，说：「给导航栏和卡片加液态玻璃」。
+3. 要微调，在同一段对话里直接说，比如「边缘再弯一点」或「中心再透一点」。
+
+云端对话看不到本地 MCP。请在装好这份配置的电脑上，用本地对话。
+
+---
+
+## ✨ 为什么是 Rim Glass MCP？
 
 Rim Glass 已经作为 Obsidian 插件上架。这个包装把同一套光学做成 MCP 服务，让 Claude Code、Cursor 或其他 agent 能把效果加进 Web 应用。
 
@@ -35,7 +59,7 @@ Rim Glass 已经作为 Obsidian 插件上架。这个包装把同一套光学做
 
 ---
 
-## 工具
+## 🧰 工具
 
 | 工具 | 做什么 |
 | --- | --- |
@@ -72,7 +96,15 @@ Rim Glass 已经作为 Obsidian 插件上架。这个包装把同一套光学做
 
 ---
 
-## 安装
+## 🎨 背景提醒
+
+玻璃需要有色彩或细节的背景，折射才看得见。纯色背景上，包括纯深色页面，玻璃会像一张半透明卡片，边缘弯折会消失。换成照片、渐变光晕或彩色光斑后，边缘弯折就清楚了。
+
+如果页面是纯色或素背景，Agent 会自动加上渐变光晕、彩色光斑或照片背景，并向你说明原因。它不会在纯色背景上直接交付玻璃效果。
+
+---
+
+## 📦 安装
 
 需要 **Node.js 22** 或更新版本。
 
@@ -102,7 +134,7 @@ node dist/index.js preview
 
 ---
 
-## 配置 MCP
+## 🔌 配置 MCP
 
 ### Cursor 与 Grok Build
 
@@ -126,7 +158,7 @@ claude mcp add --transport stdio rim-glass -- npx -y xy-rim-glass
 
 ---
 
-## 工具示例
+## 💬 工具示例
 
 ### `glass_css`
 
@@ -160,7 +192,7 @@ claude mcp add --transport stdio rim-glass -- npx -y xy-rim-glass
 
 ---
 
-## 浏览器兼容
+## 🌐 浏览器兼容
 
 折射要同时满足两件事：
 
@@ -188,7 +220,7 @@ backdrop-filter: blur(12px) saturate(1.4);
 
 ---
 
-## 本地开发
+## 🛠️ 本地开发
 
 ```bash
 npm install
@@ -203,6 +235,6 @@ stdio 服务的日志走 stderr。stdout 留给协议本身。
 
 ---
 
-## 许可
+## 📄 许可
 
 MIT

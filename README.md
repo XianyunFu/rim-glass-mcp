@@ -15,7 +15,7 @@ along the rim, with a quiet RGB fringe.
 
 [简体中文](README-zh-CN.md) · **English**
 
-![Default liquid glass preview](assets/preview-default.png)
+![Liquid glass navbar and cards over a lake photo](assets/hero.jpg)
 
 </div>
 
@@ -23,7 +23,31 @@ along the rim, with a quiet RGB fringe.
 
 ---
 
-## Why Rim Glass MCP?
+## 🚀 Quick start (30 seconds)
+
+No clone and no build. Paste this MCP config, then talk to the agent in a **local** chat.
+
+```json
+{
+  "mcpServers": {
+    "rim-glass": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "xy-rim-glass"]
+    }
+  }
+}
+```
+
+1. Paste the config above into Cursor or Grok Build. In Claude Code, run `claude mcp add --transport stdio rim-glass -- npx -y xy-rim-glass`.
+2. Open a local chat and say: “Add liquid glass to the navbar and the cards.”
+3. To tweak it, just say so in the same chat, for example “stronger rim bend” or “clearer center”.
+
+A cloud chat cannot see a local MCP server. Use a local conversation on the machine where this config is installed.
+
+---
+
+## ✨ Why Rim Glass MCP?
 
 Rim Glass already ships as an Obsidian plugin. This package lifts the same optics into an MCP server, so Claude Code, Cursor, or any other agent can drop the effect into a web app.
 
@@ -35,7 +59,7 @@ Rim Glass already ships as an Obsidian plugin. This package lifts the same optic
 
 ---
 
-## Tools
+## 🧰 Tools
 
 | Tool | What it does |
 | --- | --- |
@@ -72,7 +96,15 @@ If a request fights itself — “heavy frost, but keep the center crystal clear
 
 ---
 
-## Installation
+## 🎨 Background reminder
+
+Refraction is only visible when the backdrop has color or detail. On a flat solid background, including a plain dark page, the glass reads as a translucent card and the rim bend disappears. A photo, a gradient glow, or color blobs make the edge bend obvious.
+
+If the page is a solid or plain background, the agent adds a gradient glow, color blobs, or a photo background, and tells you why. It does not deliver the glass effect on a plain solid background.
+
+---
+
+## 📦 Installation
 
 Requires **Node.js 22** or newer.
 
@@ -102,7 +134,7 @@ node dist/index.js preview
 
 ---
 
-## Configure the MCP server
+## 🔌 Configure the MCP server
 
 ### Cursor and Grok Build
 
@@ -126,7 +158,7 @@ claude mcp add --transport stdio rim-glass -- npx -y xy-rim-glass
 
 ---
 
-## Tool examples
+## 💬 Tool examples
 
 ### `glass_css`
 
@@ -160,7 +192,7 @@ Omit `name` to list all six looks.
 
 ---
 
-## Browser support
+## 🌐 Browser support
 
 The refraction path needs two things:
 
@@ -188,7 +220,7 @@ A plain CSS `filter: url(#...)` would warp the element's own pixels, including t
 
 ---
 
-## Local development
+## 🛠️ Local development
 
 ```bash
 npm install
@@ -203,6 +235,6 @@ Logs from the stdio server go to stderr. stdout is reserved for the protocol.
 
 ---
 
-## License
+## 📄 License
 
 MIT
