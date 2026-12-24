@@ -45,8 +45,15 @@ export function renderPreviewHtml(): string {
       --muted: rgb(244 247 251 / 0.86);
     }
     body[data-tone="photo"] {
-      --ink: #102033;
-      --muted: rgb(16 32 51 / 0.88);
+      --ink: #071422;
+      --muted: #071422;
+    }
+    body[data-tone="photo"] .card p,
+    body[data-tone="photo"] .panel p,
+    body[data-tone="photo"] .scene,
+    body[data-tone="photo"] .lab p,
+    body[data-tone="photo"] .slider {
+      font-weight: 600;
     }
     body[data-tone="dark"] .card h2,
     body[data-tone="dark"] .card p,
@@ -71,9 +78,12 @@ export function renderPreviewHtml(): string {
     body[data-tone="photo"] .lab,
     body[data-tone="photo"] .lab p {
       text-shadow:
-        0 0 1px rgb(255 255 255 / 0.95),
-        0 1px 2px rgb(255 255 255 / 0.8),
-        0 0 12px rgb(255 255 255 / 0.55);
+        -1px -1px 0 rgb(255 255 255 / 0.95),
+        1px -1px 0 rgb(255 255 255 / 0.95),
+        -1px 1px 0 rgb(255 255 255 / 0.95),
+        1px 1px 0 rgb(255 255 255 / 0.95),
+        0 0 6px rgb(255 255 255 / 0.95),
+        0 0 14px rgb(255 255 255 / 0.85);
     }
     .backdrop {
       position: fixed;
@@ -102,11 +112,14 @@ export function renderPreviewHtml(): string {
     }
     .backdrop[data-bg="rainbow"] {
       background:
-        radial-gradient(circle at 12% 18%, #ff7ab8 0%, transparent 28%),
-        radial-gradient(circle at 82% 12%, #5ad0ff 0%, transparent 26%),
-        radial-gradient(circle at 70% 78%, #ffe066 0%, transparent 30%),
-        radial-gradient(circle at 18% 82%, #7dffb3 0%, transparent 28%),
-        linear-gradient(160deg, #6d5cff 0%, #ff6b4a 48%, #1ec8c8 100%);
+        repeating-linear-gradient(
+          118deg,
+          #ff4f8b 0 36px,
+          #ffb703 36px 72px,
+          #3DDC97 72px 108px,
+          #3d9bff 108px 144px,
+          #8b5cf6 144px 180px
+        );
     }
     .backdrop[data-bg="paper"] {
       background-color: #f6f1e4;
@@ -167,13 +180,13 @@ export function renderPreviewHtml(): string {
       padding: 14px 16px 12px;
       border-radius: 18px;
       color: var(--ink);
-      background: rgb(var(--rim-glass-tint-rgb) / max(var(--rim-glass-tint), 0.16));
-      border: 1px solid rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.55));
+      background: rgb(var(--rim-glass-tint-rgb) / var(--rim-glass-tint));
+      border: 1px solid rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.7));
       box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.9)),
-        0 18px 40px rgb(16 22 36 / 0.16);
-      backdrop-filter: blur(8px) saturate(var(--rim-glass-saturate));
-      -webkit-backdrop-filter: blur(8px) saturate(var(--rim-glass-saturate));
+        inset 0 1px 0 rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.95)),
+        0 10px 24px rgb(16 22 36 / 0.08);
+      backdrop-filter: blur(calc(var(--rim-glass-blur) * 1px)) saturate(var(--rim-glass-saturate));
+      -webkit-backdrop-filter: blur(calc(var(--rim-glass-blur) * 1px)) saturate(var(--rim-glass-saturate));
     }
     .lab h1 { margin: 0 0 6px; font-size: 1.15rem; }
     .lab p { margin: 0 0 10px; line-height: 1.5; }
@@ -252,7 +265,7 @@ export function renderPreviewHtml(): string {
       box-shadow:
         inset 0 1px 0 rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.9)),
         inset 0 0 0 1px rgb(255 255 255 / calc(var(--rim-glass-highlight) * 0.28)),
-        0 18px 40px rgb(16 22 36 / 0.16);
+        0 10px 24px rgb(16 22 36 / 0.08);
       backdrop-filter: var(--rim-glass-filter, blur(12px) saturate(1.4));
       -webkit-backdrop-filter: var(--rim-glass-filter, blur(12px) saturate(1.4));
     }
@@ -329,7 +342,7 @@ export function renderPreviewHtml(): string {
       <aside class="panel" data-glass>
         <h2>实时调参</h2>
         <div class="presets" id="presets"></div>
-        <p class="scene" id="scene">默认参数：边缘折射清晰，中心通透，模糊很轻，色散只留一条细边。</p>
+        <p class="scene" id="scene">默认参数：边缘折射更强，高光更亮，模糊和着色都很轻，中心通透。</p>
         <label class="slider">圆角 <input id="radius" type="range" min="0" max="48" step="1" value="${DEFAULT_PARAMS.radius}" /></label>
         <label class="slider">折射 <input id="refraction" type="range" min="0" max="48" step="1" value="${DEFAULT_PARAMS.refraction}" /></label>
         <label class="slider">边缘宽度 <input id="bevel" type="range" min="6" max="40" step="1" value="${DEFAULT_PARAMS.bevel}" /></label>

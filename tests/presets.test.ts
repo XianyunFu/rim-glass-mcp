@@ -17,10 +17,11 @@ describe("presets", () => {
 
   it("keeps default optics clear in the center and quiet at the fringe", () => {
     const params = resolveParams();
-    assert.ok(params.blur <= 4);
-    assert.ok(params.tint <= 0.2);
+    assert.ok(params.blur <= 1);
+    assert.ok(params.tint <= 0.08);
     assert.ok(params.dispersion <= 0.35);
-    assert.ok(params.refraction >= 20);
+    assert.ok(params.refraction >= 40);
+    assert.ok(params.highlight >= 0.9);
   });
 
   it("asks before acting on a contradictory sentence", () => {

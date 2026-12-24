@@ -19,12 +19,12 @@ export interface GlassParams {
 
 export const DEFAULT_PARAMS: GlassParams = {
   radius: 24,
-  refraction: 28,
-  bevel: 20,
-  blur: 3,
+  refraction: 44,
+  bevel: 28,
+  blur: 0.5,
   dispersion: 0.28,
-  highlight: 0.72,
-  tint: 0.14,
+  highlight: 0.94,
+  tint: 0.05,
   saturate: 1.4,
   tintColor: "#f7fbff",
   width: 420,

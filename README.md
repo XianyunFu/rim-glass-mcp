@@ -43,7 +43,7 @@ Rim Glass already ships as an Obsidian plugin. This package lifts the same optic
 | `glass_component` | The same optics as a React component and a Vue single-file component |
 | `glass_preset` | The preset library, each look with parameters and a scene note |
 
-Every parameter is optional. Defaults are meant to look finished on the first paste: refraction about 28px, blur 3px, dispersion 0.28, tint 0.14.
+Every parameter is optional. Defaults are meant to look finished on the first paste: refraction about 44px, blur 0.5px, dispersion 0.28, tint 0.05, edge highlight 0.94.
 
 If a request fights itself — “heavy frost, but keep the center crystal clear”, or two presets at once — the tool asks one clarifying question before generating.
 
