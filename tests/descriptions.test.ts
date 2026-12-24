@@ -16,6 +16,11 @@ const REQUIRED = [
   "晚霞",
   "极简透明",
   "ask one clarifying question",
+  "先调用 glass_preset 或 glass_css",
+  "禁止手写玻璃 CSS",
+  "用户明说不用工具时除外",
+  "MUST",
+  "Do not hand-write glass CSS",
 ];
 
 describe("tool descriptions", () => {

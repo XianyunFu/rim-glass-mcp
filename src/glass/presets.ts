@@ -142,10 +142,3 @@ export function resolvePreset(input: string): GlassPreset | undefined {
     preset.aliases.some((alias) => alias.toLowerCase() === raw || raw.includes(alias.toLowerCase())),
   );
 }
-
-export function presetMenu(): string {
-  return PRESETS.map(
-    (preset) =>
-      `${preset.id} / ${preset.label}: ${preset.scene} EN: ${preset.sceneEn}`,
-  ).join(" ");
-}
