@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { clarifyIntent } from "../glass/clarify.js";
 import { glassCss } from "../glass/emit-css.js";
@@ -41,7 +41,7 @@ export function registerGlassCss(server: McpServer): void {
     {
       title: "Glass CSS",
       description: GLASS_CSS_DESCRIPTION,
-      inputSchema: glassCssInput,
+      inputSchema: z.object(glassCssInput),
     },
     async (input) => {
       try {

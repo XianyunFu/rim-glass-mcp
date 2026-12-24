@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { clarifyIntent } from "../glass/clarify.js";
 import { PRESETS, resolvePreset } from "../glass/presets.js";
@@ -47,7 +47,7 @@ export function registerGlassPreset(server: McpServer): void {
     {
       title: "Glass preset",
       description: GLASS_PRESET_DESCRIPTION,
-      inputSchema: glassPresetInput,
+      inputSchema: z.object(glassPresetInput),
     },
     async ({ name, intent }) => {
       try {

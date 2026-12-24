@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { printHelp, runPreview } from "./cli.js";
 import { NAME, VERSION } from "./meta.js";
 import { createServer } from "./server.js";

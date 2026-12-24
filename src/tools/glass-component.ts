@@ -1,4 +1,5 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
 import { clarifyIntent } from "../glass/clarify.js";
 import { reactComponent, vueComponent } from "../glass/emit-component.js";
 import { resolveParams, type GlassInput } from "../glass/params.js";
@@ -24,7 +25,7 @@ export function registerGlassComponent(server: McpServer): void {
     {
       title: "Glass component",
       description: GLASS_COMPONENT_DESCRIPTION,
-      inputSchema: glassCssInput,
+      inputSchema: z.object(glassCssInput),
     },
     async (input) => {
       try {

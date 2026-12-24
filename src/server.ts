@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { NAME, TITLE, VERSION } from "./meta.js";
 import { registerGlassComponent } from "./tools/glass-component.js";
 import { registerGlassCss } from "./tools/glass-css.js";
