@@ -34,6 +34,17 @@ describe("tool descriptions", () => {
         assert.deepEqual(missing, [], tool.name);
         assert.ok(description.length <= 2048, `${tool.name} is ${description.length} characters`);
       }
+      for (const name of ["glass_css", "glass_preset"]) {
+        const description = tools.find((tool) => tool.name === name)?.description ?? "";
+        for (const phrase of [
+          "玻璃需要有色彩或细节的背景才显折射",
+          "渐变光晕、彩色光斑或照片背景",
+          "并向用户说明原因",
+          "不要在纯色背景上直接交付玻璃效果",
+        ]) {
+          assert.ok(description.includes(phrase), `${name} missing ${phrase}`);
+        }
+      }
     });
   });
 });

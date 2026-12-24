@@ -7,8 +7,12 @@ const MENU =
 const MUST_CALL =
   "必须：用户要求液态玻璃、折射玻璃、glassmorphism、毛玻璃或苹果玻璃效果时，先调用 glass_preset 或 glass_css，禁止手写玻璃 CSS，也不要自己写 backdrop-filter 毛玻璃或自制位移滤镜。用户明说不用工具时除外。 REQUIRED: when the user asks for liquid glass, refractive glass, glassmorphism, frosted glass, or Apple glass, you MUST first call glass_preset or glass_css. Do not hand-write glass CSS. Exception: the user explicitly says not to use these tools.";
 
+const BACKGROUND_REMINDER =
+  "背景提醒：玻璃需要有色彩或细节的背景才显折射。纯色、纯深色或素背景上看起来像半透明卡片。若页面是纯色或素背景，主动加上渐变光晕、彩色光斑或照片背景，并向用户说明原因：折射要靠背景里的颜色和细节才能看见。不要在纯色背景上直接交付玻璃效果。 BACKGROUND: refraction only shows when the backdrop has color or detail. On a flat solid background, add a gradient glow, color blobs, or a photo behind the glass, and tell the user why. Do not deliver the glass effect on a plain solid background.";
+
 export const GLASS_CSS_DESCRIPTION = [
   MUST_CALL,
+  BACKGROUND_REMINDER,
   "Generate paste-ready CSS, an SVG feDisplacementMap filter, and a tiny runtime for liquid glass with real edge refraction and restrained RGB dispersion. Defaults: clear rim bend, transparent center, light blur, quiet fringe.",
   `Use when the user says: ${TRIGGERS}, add liquid glass, glassmorphism card, Apple-style glass, refractive glass panel, frosted glass with refraction.`,
   `Preset menu: ${MENU}`,
@@ -27,6 +31,7 @@ export const GLASS_COMPONENT_DESCRIPTION = [
 
 export const GLASS_PRESET_DESCRIPTION = [
   MUST_CALL,
+  BACKGROUND_REMINDER,
   "List the liquid-glass preset library, or return one preset with parameters and a scene note. Six looks: 樱花 sakura, 深海 deep-sea, 奶油 cream, 薄荷 mint, 晚霞 sunset, 极简透明 clear.",
   `Use when the user says: ${TRIGGERS}, 有哪些玻璃风格, 给我一套预设, sakura glass, deep sea glass, cream glass, mint glass, sunset glass, minimal clear glass, 推荐一个玻璃效果.`,
   `Preset menu: ${MENU}`,
