@@ -15,6 +15,8 @@ describe("package", () => {
     assert.equal(pkg.name, "xy-rim-glass");
     assert.match(pkg.scripts.prepublishOnly, /build/);
     assert.ok(pkg.files.includes("dist"));
+    assert.ok(pkg.files.includes("preview.html"));
+    assert.ok(pkg.files.includes("assets/preview-landscape.jpg"));
     assert.match(ignore, /^dist\/$/m);
   });
 });

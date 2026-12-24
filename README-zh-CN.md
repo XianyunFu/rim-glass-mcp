@@ -31,7 +31,7 @@ Rim Glass 已经作为 Obsidian 插件上架。这个包装把同一套光学做
 - **克制的色散** — 红、绿、蓝用略微不同的位移强度，彩虹只停在一条细边上
 - **能直接粘贴** — `glass_css` 给出 CSS、SVG 和一小段运行时；`glass_component` 给出 React 和 Vue
 - **六套现成样子** — 樱花、深海、奶油、薄荷、晚霞、极简透明
-- **可以当场调** — `npx xy-rim-glass preview` 写出 `preview.html` 并打开
+- **可以当场调** — `npx xy-rim-glass preview` 写出 `preview.html` 并打开背景实验室：深色、浅色、照片、你自己的截图，同一套玻璃参数可以在每种背景上对比
 
 ---
 

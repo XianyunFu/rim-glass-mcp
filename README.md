@@ -31,7 +31,7 @@ Rim Glass already ships as an Obsidian plugin. This package lifts the same optic
 - **Quiet dispersion** — red, green, and blue shift by slightly different scales, so the fringe stays a thin rainbow edge
 - **Paste-ready output** — `glass_css` returns CSS, SVG, and a tiny runtime; `glass_component` returns React and Vue
 - **Six finished looks** — sakura, deep-sea, cream, mint, sunset, and clear
-- **A page you can tune** — `npx xy-rim-glass preview` writes `preview.html` and opens it
+- **A page you can tune** — `npx xy-rim-glass preview` writes `preview.html` and opens a background lab: dark, light, photo, your own screenshot, and the same glass parameters on every backdrop
 
 ---
 

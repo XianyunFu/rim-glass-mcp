@@ -21,6 +21,7 @@
   "files": [
     "dist",
     "preview.html",
+    "assets/preview-landscape.jpg",
     "README.md",
     "README-zh-CN.md",
     "LICENSE"

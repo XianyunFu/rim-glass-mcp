@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPreviewHtml } from "./glass/preview-html.js";
@@ -41,7 +41,36 @@ export async function writePreview(target = join(process.cwd(), "preview.html"))
       // The published package directory may be read-only. The cwd copy is enough.
     }
   }
+  await copyLandscape(dirname(target));
   return target;
+}
+
+async function copyLandscape(folder: string): Promise<void> {
+  const source = join(packageRoot(), "assets", "preview-landscape.jpg");
+  const destDir = join(folder, "assets");
+  const dest = join(destDir, "preview-landscape.jpg");
+  if (source === dest) return;
+  try {
+    await mkdir(destDir, { recursive: true });
+    await copyFile(source, dest);
+  } catch {
+    // Preview still works without the photo; the photo button simply shows a blank field.
+  }
+}
+
+async function readLandscape(): Promise<Buffer | undefined> {
+  const candidates = [
+    join(process.cwd(), "assets", "preview-landscape.jpg"),
+    join(packageRoot(), "assets", "preview-landscape.jpg"),
+  ];
+  for (const path of candidates) {
+    try {
+      return await readFile(path);
+    } catch {
+      // Try the next location.
+    }
+  }
+  return undefined;
 }
 
 function openBrowser(url: string): void {
@@ -58,10 +87,16 @@ export async function runPreview(writeOnly: boolean): Promise<number> {
   if (writeOnly) return 0;
 
   const html = await readFile(target);
+  const photo = await readLandscape();
   const server = createServer((req, res) => {
-    if (req.url === "/" || req.url === "/preview.html") {
+    if (req.url === "/" || req.url === "/preview.html" || req.url === "/index.html") {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(html);
+      return;
+    }
+    if (req.url === "/assets/preview-landscape.jpg" && photo) {
+      res.writeHead(200, { "Content-Type": "image/jpeg" });
+      res.end(photo);
       return;
     }
     res.writeHead(404);
